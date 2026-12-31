@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Story ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Tahoma,Arial,sans-serif;
+background:#e2d1e4;
+color:#4b1720;
+padding:15px 10px;
+overflow-x:hidden
+}
+
+header{text-align:center;color:#fff7ed;padding:25px 10px}
+header h1{font-size:28px;margin-bottom:8px}
+header p{color:#f5c8c8}
+
+.container{max-width:650px;margin:auto}
+
+.card,.photo-section,.gift-card{
+background:#fff7ed;
+border-radius:28px;
+padding:30px 20px;
+margin-bottom:28px;
+box-shadow:0 5px 20px #0002
+}
+
+h2{
+text-align:center;
+color:#651524;
+font-size:24px;
+margin-bottom:25px
+}
+
+.divider{
+width:45px;height:2px;
+background:#d8c8a9;
+margin:-12px auto 25px
+}
+
+/* العداد */
+.counter{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:9px
+}
+.time-box{
+background:#eee8dc;
+border-radius:15px;
+padding:16px 3px;
+text-align:center
+}
+.time-box span{
+display:block;
+color:#751c2c;
+font-size:27px;
+font-weight:bold
+}
+.time-box small{font-size:13px}
+.love-text{text-align:center;margin-top:25px;color:#806b5b}
+
+/* التواريخ */
+.line{
+border-right:2px solid #d8c8a9;
+margin-right:20px;
+padding-right:28px
+}
+.event{position:relative;margin-bottom:30px}
+.event:last-child{margin-bottom:0}
+.heart-icon{position:absolute;right:-40px;top:0}
+.date{color:#84776a;margin-bottom:10px}
+.event h3{font-size:19px;font-weight:normal}
+
+/* الرسائل */
+.message{
+max-width:92%;
+padding:17px;
+border-radius:22px;
+margin-bottom:18px;
+line-height:1.8;
+font-size:17px;
+overflow-wrap:anywhere
+}
+.message small{
+display:block;
+font-size:14px;
+color:#887b6d;
+margin-bottom:8px
+}
+.ahmed{
+background:#e9dfcc;
+margin-right:auto;
+border-top-right-radius:5px
+}
+.shahd{
+background:#e8dfd9;
+margin-left:auto;
+border-top-left-radius:5px
+}
+.sender-select{
+border-top:1px solid #ddd0bf;
+margin-top:25px;
+padding-top:25px;
+display:flex;
+justify-content:center;
+gap:15px
+}
+.sender-select button{
+padding:14px 28px;
+border-radius:40px;
+border:1px solid #e0d5c5;
+background:white;
+color:#6b5555;
+font-size:16px;
+cursor:pointer
+}
+.sender-select button.active{
+background:#731a2b;
+color:white
+}
+textarea{
+width:100%;
+min-height:110px;
+margin-top:20px;
+padding:18px;
+border:2px solid #e8dfd5;
+border-radius:20px;
+font-family:inherit;
+font-size:16px;
+resize:vertical;
+outline:none
+}
+.send-btn,.upload-btn{
+display:block;
+margin:22px auto 5px;
+background:#761b2d;
+color:white;
+border:none;
+padding:15px 35px;
+border-radius:40px;
+font-size:18px;
+font-family:inherit;
+cursor:pointer
+}
+
+/* المفاجأة */
+.gift-card{text-align:center}
+.gift{font-size:85px;cursor:pointer;animation:shake 2s infinite}
+@keyframes shake{
+0%,100%{transform:rotate(0)}
+25%{transform:rotate(-8deg)}
+75%{transform:rotate(8deg)}
+}
+.gift-message{
+display:none;
+margin-top:25px;
+background:#eee4d2;
+padding:22px;
+border-radius:20px;
+font-size:18px;
+line-height:2
+}
+
+/* الصورة */
+.photo-card{
+background:white;
+padding:13px;
+border-radius:22px
+}
+.photo-frame{
+width:100%;
+height:420px;
+background:#292929;
+border-radius:8px;
+overflow:hidden;
+position:relative
+}
+.photo-frame img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block
+}
+.photo-placeholder{
+color:white;
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:19px
+}
+.photo-hearts{
+position:absolute;
+inset:0;
+overflow:hidden;
+pointer-events:none
+}
+.photo-heart{
+position:absolute;
+bottom:-30px;
+animation:photoFloat 5s linear forwards
+}
+@keyframes photoFloat{
+0%{transform:translateY(0);opacity:0}
+20%{opacity:1}
+100%{transform:translateY(-450px);opacity:0}
+}
+.photo-caption{
+font-size:18px;
+line-height:1.8;
+margin-top:20px;
+text-align:center
+}
+.caption-heart{font-size:28px;text-align:center;margin-top:8px}
+
+/* الذكريات */
+.memory-box{
+background:#eee4d2;
+border-radius:20px;
+padding:20px;
+margin-bottom:15px;
+font-size:17px;
+line-height:1.8
+}
+
+/* النهاية */
+.final-card{text-align:center}
+.final-card p{font-size:18px;line-height:2}
+.big-heart{font-size:60px;margin:20px;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+
+footer{text-align:center;color:white;padding:20px}
+
+.floating-heart{
+position:fixed;
+bottom:-30px;
+pointer-events:none;
+animation:floatUp 6s linear forwards;
+z-index:10
+}
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:0}
+20%{opacity:1}
+100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+@media(max-width:480px){
+.card,.photo-section,.gift-card{padding:25px 15px}
+.time-box span{font-size:23px}
+.message{font-size:16px}
+.photo-frame{height:390px}
+.photo-caption{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Our Love Story ❤️</h1>
+<p>حكايتنا أحلى حكاية</p>
+</header>
+
+<main class="container">
+
+<!-- العداد -->
+<section class="card">
+<h2>بقالنا مع بعض ❤️</h2>
+<div class="divider"></div>
+
+<div class="counter">
+<div class="time-box"><span id="days">0</span><small>يوم</small></div>
+<div class="time-box"><span id="hours">00</span><small>ساعة</small></div>
+<div class="time-box"><span id="minutes">00</span><small>دقيقة</small></div>
+<div class="time-box"><span id="seconds">00</span><small>ثانية</small></div>
+</div>
+<script>
+    const startDate = new Date("2026-07-01T00:00:00");
+</script>
+<p class="love-text">❤️ كل ثانية بتعدي وأنت في قلبي</p>
+</section>
+
+<!-- التواريخ -->
+<section class="card">
+<h2>أهم التواريخ بتاعتنا</h2>
+<div class="divider"></div>
+
+<div class="line">
+<div class="event">
+<span class="heart-icon">❤️</span>
+<p class="date">2026-11-11</p>
+<h3>أول مرة قلتلك بحبك</h3>
+</div>
+
+<div class="event">
+<span class="heart-icon">❤️</span>
+<p class="date">2026-07-1</p>
+<h3>أول شهر لينا مع بعض</h3>
+</div>
+
+<div class="event">
+<span class="heart-icon">❤️</span>
+<p class="date">2026-07-10</p>
+<h3>أجمل ذكرى بينا</h3>
+</div>
+</div>
+</section>
+
+<!-- الرسائل -->
+<section class="card">
+<h2>Messages</h2>
+<div class="divider"></div>
+
+<div id="chat">
+<div class="message ahmed"><small>mohamed</small>كل لحظة معاكي بتفرق معايا ❤️</div>
+<div class="message ahmed"><small>mohamed</small>مهما عدى الوقت عمري ما هبطل أحبك ❤️❤️</div>
+<div class="message ahmed"><small>mohamed</small>حبيت أعملك المفاجأة دي عشان كل اللحظات الحلوة ما بينا تفضل هنا ❤️😂</div>
+<div class="message ahmed"><small>mohamed</small>بحبك جدااا ❤️❤️❤️</div>
+<div class="message shahd"><small>omnia</small>أنا بحبك أكتر بكتير 💗💗💗</div>
+</div>
+
+<div class="sender-select">
+<button id="shahdBtn" onclick="chooseSender('omnia')">omnia</button>
+<button id="ahmedBtn" class="active" onclick="chooseSender('mohamed')">mohamed</button>
+</div>
+
+<textarea id="messageInput" placeholder="اكتبوا رسالة لبعض هنا..."></textarea>
+<button class="send-btn" onclick="sendMessage()">❤️ إرسال</button>
+</section>
+
+<!-- المفاجأة -->
+<section class="gift-card">
+<h2>🎁 مفاجأة صغيرة</h2>
+<div class="gift" onclick="openGift()">🎁</div>
+
+<div class="gift-message" id="giftMessage">
+❤️ مفاجأة ليك ❤️
+<p>
+أنت أجمل صدفة حصلتلي وأحلى شخص دخل حياتي،
+وكل يوم معاك هو أجمل يوم.
+بحبك ومش عايزة من الدنيا غير إنك تفضل معايا دايماً ❤️
+</p>
+💗💗💗
+</div>
+</section>
+
+<!-- الصورة -->
+<section class="photo-section">
+ <img src="q.jpg.jpeg" alt="Our Photo">
+  <h2>📸 ذكرياتنا الحلوة ❤️</h2>
+  <p>دي كانت أول صوره لينا وكان يوم قرايه فاتحتنا💕
+</p>
+
+
+
+    <div class="photo-card">
+       <img src="e.jpg.jpeg" alt="Our Photo">
+      <p>
+تراني مكسوفه يعني وكدا💕</p>
+    </div>
+
+    <div class="photo-card">
+       <img src="r.jpg.jpeg" alt="Our Photo">
+
+      <p>اخلع ازاي اخلع ازاي😂😂</p>
+    </div>
+
+    <div class="photo-card">
+       <img src="t.jpg.jpeg" alt="Our Photo">
+    <p>كنا بنتفق مع مكان خطوبتنا🙈</p>
+    </div>
+    <div class="photo-card">
+       <img src="i.jpg.jpeg" alt="Our Photo">
+    <p>الدريس بتاعح والبوكيه الورد🌚♥️</p>
+    </div>
+    <div class="photo-card">
+       <img src="o.jpg.jpeg" alt="Our photo">
+<p>محمد: ي رب نخلص😂😂😂♥️</p>
+    </div>
+   <div class="photo-card">
+       <img src="p.jpg.jpeg" alt="Our Photo">
+      <p>كان يوم عيد ميلادي وكانت احلي واجمل مفاجاه بجددددد
++ مالك واقف مصدوم كدا لي😂😂😂</p>
+    </div>
+
+    <div class="photo-card">
+       <img src="a.jpg.jpeg" alt="Our Photo">
+      <p>اول زياره للعياده بتاعتك🙊♥️</p>
+    </div>
+    <div class="photo-card">
+       <img src="s.jpg.jpeg" alt="Our Photo">
+      <p>بحب الصوره دي موووت🌚♥️♥️♥️♥️ </p>
+    </div>
+    <div class="photo-card">
+       <img src="d.jpg.jpeg" alt="Our Photo">
+      <p>وانت بالاسكراب💃♥️></p>
+    </div>
+    <div class="photo-card">
+       <img src="f.jpg.jpeg" alt="Our Photo">
+      <p>محمد : اخلصي صوريني بالفلتر المعاق بتاعك😂😂🙊</p>
+    </div>
+     <div class="photo-card">
+       <img src="h.jpg.jpeg" alt="Our Photo">
+      <p>فاكر البوكيه دا ؟ لما جيت لي دمياط تصالحني مش هنسهالك ابدا ابدا 🌚♥️</p>
+    </div>
+    <div class="photo-card">
+       <img src="j.jpg.jpeg" alt="Our Photo">
+      <p>كنا ف وليمه الكابتن وكانت احلي صوره صوره كلها حنيه كدا</p>
+    </div>
+    <div class="photo-card">
+       <img src="k.jpg.jpeg" alt="Our Photo">
+      <p>وم فرح الكابتن بق فرق الطول اللي بينا دا عسل عسل😂😂😂♥️</p>
+    </div>
+    <div class="photo-card">
+       <img src="l.jpg.jpeg" alt="Our Photo">
+      <p>.هنا حبيت توثق البوززززز😂😂😂♥️</p>
+    </div>
+    <div class="photo-card">
+       <img src="z.jpg.jpeg" alt="Our Photo">
+      <p>هنا عارف اني ب كرش ف روحت تصالحني ب بنص مشكل😂♥️♥️♥️</p>
+    </div>
+    <div class="photo-card">
+       <img src="x.jpg.jpeg" alt="Our Photo">
+      <p>ترا الواد مهم ومش لاحق علي الفون وكدا😒😂</p>
+  </div>
+  
+    <div class="photo-card">
+        <img src="y.jpg.jpeg" alt="Our Photo">
+        <style>
+        img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border: 5px solid white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    display: block;
+    margin: 20px auto;
+}
+</style>
+      <p>للأبد سوا 💍</p>
+    </div>
+
+  </div>
+
+</section>
+<!-- الذكريات -->
+<section class="card">
+<h2>ذكرياتنا ❤️</h2>
+<div class="divider"></div>
+
+<div class="memory-box">
+أول مرة اتكلمنا فيها كانت بداية حكاية جميلة ❤️
+</div>
+
+<div class="memory-box">
+كل ضحكة وكل كلمة وكل لحظة بينا ليها ذكرى 💗
+</div>
+
+<div class="memory-box">
+ولسه أحلى أيامنا جاية، ولسه عندنا ذكريات كتير نعيشها سوا ❤️
+</div>
+</section>
+
+<!-- النهاية -->
+<section class="card final-card">
+<h2>To My Love ❤️</h2>
+
+<p>
+وجودك في حياتي أجمل هدية،
+وكل يوم بيعدي بحبك أكتر من اليوم اللي قبله.
+ربنا يخليك ليا وتفضل معايا دايماً.
+</p>
+
+<div class="big-heart">❤️</div>
+<h3>Forever Together</h3>
+</section>
+
+</main>
+
+<footer>Made With Love ❤️</footer>
+
+<script>
+
+/* عداد الحب */
+
+// عدلي تاريخ بداية علاقتكم هنا
+const start = new Date("2026-07-1T00:00:00");
+
+function updateCounter(){
+
+let diff = Math.max(0,new Date()-startDate);
+let total = Math.floor(diff/1000);
+
+document.getElementById("days").textContent =
+Math.floor(total/86400);
+
+document.getElementById("hours").textContent =
+String(Math.floor(total%86400/3600)).padStart(2,"0");
+
+document.getElementById("minutes").textContent =
+String(Math.floor(total%3600/60)).padStart(2,"0");
+
+document.getElementById("seconds").textContent =
+String(total%60).padStart(2,"0");
+
+}
+
+updateCounter();
+setInterval(updateCounter,1000);
+
+/* الرسائل */
+
+let currentSender = "mohamed";
+
+function chooseSender(name){
+
+currentSender = name;
+
+document.getElementById("mohamedBtn")
+.classList.toggle("active",name==="mohamed");
+
+document.getElementById("omniaBtn")
+.classList.toggle("active",name==="omnia");
+
+}
+
+function sendMessage(){
+
+let input = document.getElementById("messageInput");
+let text = input.value.trim();
+
+if(!text){
+alert("اكتبي الرسالة الأول ❤️");
+return;
+}
+
+let message = document.createElement("div");
+message.className = "message " +
+(currentSender==="mohamed"?"mohamed":"omnia");
+
+let sender = document.createElement("small");
+sender.textContent = currentSender;
+
+let content = document.createElement("div");
+content.textContent = text;
+
+message.appendChild(sender);
+message.appendChild(content);
+
+document.getElementById("chat").appendChild(message);
+
+input.value = "";
+
+message.scrollIntoView({
+behavior:"smooth",
+block:"nearest"
+});
+
+}
+
+
+/* المفاجأة */
+
+function openGift(){
+
+let box = document.getElementById("giftMessage");
+
+box.style.display =
+box.style.display==="block"?"none":"block";
+
+}
+
+
+/* اختيار صورة من الموبايل */
+
+document.getElementById("photoInput")
+.addEventListener("change",function(){
+
+let file = this.files[0];
+
+if(file && file.type.startsWith("image/")){
+
+let image = document.getElementById("couplePhoto");
+
+image.src = URL.createObjectURL(file);
+image.style.display = "block";
+
+document.getElementById("photoPlaceholder")
+.style.display = "none";
+
+}
+
+});
+
+
+/* قلوب فوق الصورة */
+
+function createPhotoHeart(){
+
+let container = document.getElementById("photoHearts");
+
+let heart = document.createElement("span");
+
+heart.className = "photo-heart";
+
+let list = ["❤️","💗","💕","💖","🤍"];
+
+heart.textContent =
+list[Math.floor(Math.random()*list.length)];
+
+heart.style.left = Math.random()*90+"%";
+heart.style.fontSize = 18+Math.random()*22+"px";
+heart.style.animationDuration = 3+Math.random()*3+"s";
+
+container.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+}
+
+setInterval(createPhotoHeart,400);
+
+
+/* قلوب الخلفية */
+
+function createHeart(){
+
+let heart = document.createElement("div");
+
+heart.className = "floating-heart";
+heart.textContent = "❤️";
+
+heart.style.left = Math.random()*100+"vw";
+heart.style.fontSize = 15+Math.random()*20+"px";
+heart.style.animationDuration = 4+Math.random()*4+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),8000);
+
+}
+
+setInterval(createHeart,900);
+
+</script>
+
+</body>
+</html>
